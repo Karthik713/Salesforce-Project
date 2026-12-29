@@ -1,0 +1,223 @@
+<template>
+    <div class="slack-users">
+        <div class="slack-users__body">
+            <template lwc:if={isLoading}>
+                <div class="slds-p-around_large slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading Slack users" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={hasError}>
+                <div class="slds-p-around_medium">
+                    <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                        Couldn't load Slack users: {errorMessage}
+                    </div>
+                </div>
+            </template>
+
+            <template lwc:if={showBrixMissing}>
+                <div class="slds-p-around_large slds-align_absolute-center slack-users__empty">
+                    <p class="slack-users__empty-title">No Slack workspace connected</p>
+                    <p>Use the <strong>Connect</strong> button above to link this org to a Slack workspace.</p>
+                </div>
+            </template>
+
+            <template lwc:if={showUserTools}>
+                <div class="slack-users__search-row">
+                    <div class="slack-users__search">
+                        <lightning-input
+                            type="search"
+                            label="Find a user"
+                            variant="label-hidden"
+                            placeholder="Find a user..."
+                            value={searchTerm}
+                            disabled={isSearchDisabled}
+                            onchange={handleSearchChange}>
+                        </lightning-input>
+                    </div>
+                    <lightning-button
+                        label="Add"
+                        variant="brand"
+                        icon-name="utility:add"
+                        title="Add user"
+                        onclick={handleAddUser}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template lwc:if={showEmpty}>
+                <div class="slds-p-around_large slds-align_absolute-center slack-users__empty">
+                    No Slack users found.
+                </div>
+            </template>
+
+            <template lwc:if={showNoMatches}>
+                <div class="slds-p-around_large slds-align_absolute-center slack-users__empty">
+                    No users match &ldquo;{searchTerm}&rdquo;.
+                </div>
+            </template>
+
+            <template lwc:if={hasVisibleUsers}>
+                <ul class="slack-users__list">
+                    <template for:each={visibleUsers} for:item="user">
+                        <li key={user.slackUserId} class="slack-users__row">
+                            <div class="slack-users__avatar">
+                                <lightning-avatar
+                                    src={user.photoUrl}
+                                    alternative-text={user.displayName}
+                                    fallback-icon-name="standard:user"
+                                    size="medium">
+                                </lightning-avatar>
+                            </div>
+
+                            <div class="slack-users__body-col">
+                                <div class="slack-users__title">
+                                    <span class="slack-users__name">{user.displayName}</span>
+                                    <span class="slack-users__handle slds-truncate">@{user.slackUserName}</span>
+                                    <template lwc:if={user.isPrimaryUser}>
+                                        <span class="slack-users__primary-badge">Primary</span>
+                                    </template>
+                                </div>
+                                <div class="slack-users__email">{user.email}</div>
+                            </div>
+
+                            <div class="slack-users__actions">
+                                <lightning-button
+                                    class="slack-users__login-btn"
+                                    variant="brand"
+                                    label="Login As"
+                                    icon-name="utility:forward"
+                                    icon-position="right"
+                                    title="Open Slack signed in as this user"
+                                    data-slack-user-name={user.slackUserName}
+                                    onclick={handleLoginAs}>
+                                </lightning-button>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+    </div>
+
+    <template lwc:if={isAddModalOpen}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="add-user-heading"
+            class="slds-modal slds-fade-in-open slds-modal_large slack-users__add-modal"
+            onkeydown={handleAddModalKeydown}>
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button
+                        class="slds-button slds-button_icon slds-modal__close"
+                        title="Close"
+                        data-add-close
+                        onclick={handleCloseAddModal}>
+                        <lightning-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            size="small">
+                        </lightning-icon>
+                    </button>
+                    <h2 id="add-user-heading" class="slds-text-heading_medium">Add user</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-notify slds-notify_alert slds-theme_info slds-m-bottom_medium" role="status">
+                        <span class="slds-assistive-text">Info</span>
+                        <p>{mappedUsersMessage} Only users who are not already mapped are shown.</p>
+                    </div>
+                    <div class="slds-grid slds-m-top_small">
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_medium">
+                            <h3 class="slack-users__org-heading slack-users__org-heading--salesforce">
+                                Salesforce Org
+                            </h3>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_medium">
+                            <h3 class="slack-users__org-heading slack-users__org-heading--slack">
+                                Slack Org
+                            </h3>
+                        </div>
+                    </div>
+                    <template for:each={userRows} for:item="row">
+                        <div key={row.key} class="slds-grid slack-users__user-row">
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_medium">
+                                <template lwc:if={row.showSalesforceSpinner}>
+                                    <div class="slack-users__modal-loading">
+                                        <lightning-spinner alternative-text="Loading Salesforce users" size="small"></lightning-spinner>
+                                    </div>
+                                </template>
+                                <template lwc:if={row.showSalesforceError}>
+                                    <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                                        {salesforceUsersModalError}
+                                    </div>
+                                </template>
+                                <template lwc:if={row.showSalesforceDropdown}>
+                                    <lightning-combobox
+                                        name={row.key}
+                                        label="Salesforce user"
+                                        variant="label-hidden"
+                                        placeholder="Select a Salesforce user"
+                                        options={salesforceUserOptions}
+                                        value={row.salesforceUserId}
+                                        data-row-key={row.key}
+                                        onchange={handleSalesforceUserChange}>
+                                    </lightning-combobox>
+                                </template>
+                                <template lwc:if={row.showNoSalesforce}>
+                                    <p>No unmapped Salesforce users.</p>
+                                </template>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_medium">
+                                <template lwc:if={row.showSlackSpinner}>
+                                    <div class="slack-users__modal-loading">
+                                        <lightning-spinner alternative-text="Loading Slack users" size="small"></lightning-spinner>
+                                    </div>
+                                </template>
+                                <template lwc:if={row.showSlackError}>
+                                    <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                                        {slackUsersModalError}
+                                    </div>
+                                </template>
+                                <template lwc:if={row.showSlackDropdown}>
+                                    <lightning-combobox
+                                        name={row.key}
+                                        label="Slack user"
+                                        variant="label-hidden"
+                                        placeholder="Select a Slack user"
+                                        options={slackUserOptions}
+                                        value={row.slackUserId}
+                                        data-row-key={row.key}
+                                        onchange={handleSlackUserChange}>
+                                    </lightning-combobox>
+                                </template>
+                                <template lwc:if={row.showNoSlack}>
+                                    <p>No unmapped Slack users.</p>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                    <div class="slack-users__add-another">
+                        <lightning-button
+                            label="Add Another User"
+                            icon-name="utility:add"
+                            onclick={handleAddAnotherUser}>
+                        </lightning-button>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={handleCloseAddModal} disabled={isAddingUsers}></lightning-button>
+                    <lightning-button
+                        class="slds-m-left_small"
+                        variant="brand"
+                        label="Add Users"
+                        onclick={handleAddUsers}
+                        disabled={isAddUsersDisabled}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" onclick={handleCloseAddModal}></div>
+    </template>
+</template>

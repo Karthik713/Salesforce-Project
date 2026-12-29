@@ -1,0 +1,45 @@
+:host {
+    --slds-c-button-brand-color-background: #ffffff;
+    --slds-c-button-brand-color-border: #4a154b;
+    --slds-c-button-brand-text-color: #4a154b;
+    --slds-c-button-brand-color-background-hover: #4a154b;
+    --slds-c-button-brand-color-border-hover: #4a154b;
+    --slds-c-button-brand-text-color-hover: #ffffff;
+    --slds-c-button-brand-color-background-active: #350d36;
+    --slds-c-button-brand-color-border-active: #350d36;
+    --slds-c-button-brand-text-color-active: #ffffff;
+}
+
+.slack-demo-bundle-modal .slds-modal__container {
+    width: 90%;
+    max-width: 72rem;
+    min-width: 40rem;
+}
+
+.slack-demo-bundle-modal .slds-modal__content {
+    min-height: 28rem;
+}
+
+.slack-demo-bundle-modal__org-heading {
+    margin: 0 0 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.slack-demo-bundle-modal__org-heading--salesforce {
+    color: #0176d3;
+}
+
+.slack-demo-bundle-modal__org-heading--slack {
+    color: #4a154b;
+}
+
+.slack-demo-bundle-modal__channel-headers {
+    margin-bottom: 0.25rem;
+}
+
+.slack-demo-bundle-modal__channel-row {
+    border-bottom: 1px solid #dddbda;
+    padding: 0.75rem 0;
+}

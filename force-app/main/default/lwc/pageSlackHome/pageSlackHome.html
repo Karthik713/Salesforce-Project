@@ -1,0 +1,28 @@
+<template>
+    <div class="slack-page-container">
+        <c-slack-org-details org-details={orgDetails}></c-slack-org-details>
+
+        <div class="slack-page-layout">
+            <div class="slack-main-panel">
+                <article class="slds-card slack-page-card">
+                    <div class="slds-card__body slds-card__body_inner slack-page-card__body">
+                        <lightning-tabset
+                            class="slack-page-tabs"
+                            variant="scoped"
+                        >
+                            <lightning-tab label={usersTabLabel} value="users">
+                                <c-slack-users-list onuserscount={handleUsersCount}></c-slack-users-list>
+                            </lightning-tab>
+                            <lightning-tab label="Agentforce Agents" value="agents">
+                                <c-slack-agentforce-agents embedded></c-slack-agentforce-agents>
+                            </lightning-tab>
+                        </lightning-tabset>
+                    </div>
+                </article>
+            </div>
+            <aside class="slack-side-panel">
+                <c-slack-resources></c-slack-resources>
+            </aside>
+        </div>
+    </div>
+</template>

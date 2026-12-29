@@ -1,0 +1,41 @@
+:host {
+    --slds-c-tabs-item-text-color: #4a154b;
+    --slds-c-tabs-item-text-color-active: #4a154b;
+}
+
+.slack-page-card__body {
+    padding-top: 0.25rem;
+}
+
+.slack-page-tabs {
+    display: block;
+}
+
+.slack-page-container {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem 5% 1.5rem;
+    background-color: #f3f4f6;
+}
+
+.slack-page-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.slack-main-panel {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.slack-side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 0 0 30%;
+    width: 30%;
+    min-width: 16rem;
+}

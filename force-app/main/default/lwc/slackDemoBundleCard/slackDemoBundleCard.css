@@ -1,0 +1,143 @@
+:host {
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+}
+
+.slack-demo-bundle-card {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 1.25rem 1.35rem 1.15rem;
+    border: 1px solid #e6e6e6;
+    border-radius: 0.85rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+}
+
+.slack-demo-bundle-card__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.slack-demo-bundle-card__stats {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    color: #747474;
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+.slack-demo-bundle-card__stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.slack-demo-bundle-card__stat lightning-icon {
+    --slds-c-icon-color-foreground-default: #8a8a8a;
+}
+
+.slack-demo-bundle-card__title {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    margin: 0;
+    color: #4a154b;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.slack-demo-bundle-card__title a {
+    min-width: 0;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.slack-demo-bundle-card__title a:hover,
+.slack-demo-bundle-card__title a:focus {
+    text-decoration: underline;
+}
+
+.slack-demo-bundle-card__verified {
+    flex: 0 0 auto;
+    --slds-c-icon-color-foreground-default: #1b96ff;
+}
+
+.slack-demo-bundle-card__summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+    margin: 0.5rem 0 0;
+    color: #5e5e5e;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    min-height: 5.8em;
+}
+
+.slack-demo-bundle-card__footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    min-height: 2.25rem;
+}
+
+.slack-demo-bundle-card__guide {
+    flex: 0 0 auto;
+    border: 1px solid #4a154b;
+    border-radius: 0.45rem;
+    background: #ffffff;
+    color: #4a154b;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 0.4rem 0.75rem;
+    text-decoration: none;
+}
+
+.slack-demo-bundle-card__guide:hover,
+.slack-demo-bundle-card__guide:focus {
+    background: #f6f0f6;
+    text-decoration: none;
+}
+
+.slack-demo-bundle-card__subscribe {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 0.45rem;
+    background: #4a154b;
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+}
+
+.slack-demo-bundle-card__subscribe:hover,
+.slack-demo-bundle-card__subscribe:focus {
+    background: #3d1040;
+}
+
+.slack-demo-bundle-card__subscribe:disabled {
+    cursor: default;
+    opacity: 0.65;
+}

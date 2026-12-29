@@ -1,0 +1,144 @@
+<template>
+    <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        aria-label="Configure demo bundle"
+        class="slds-modal slds-fade-in-open slds-modal_large slack-demo-bundle-modal"
+    >
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <button
+                    class="slds-button slds-button_icon slds-modal__close"
+                    title="Close"
+                    onclick={handleClose}
+                >
+                    <lightning-icon
+                        icon-name="utility:close"
+                        alternative-text="Close"
+                        size="small"
+                    ></lightning-icon>
+                </button>
+                <h2 class="slds-text-heading_medium">Configure {bundleName}</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                <template lwc:if={hasDuplicateRecords}>
+                    <div
+                        class="slds-scoped-notification slds-media slds-media_center slds-scoped-notification_light slds-m-bottom_medium"
+                        role="alert"
+                    >
+                        <div class="slds-media__figure">
+                            <lightning-icon
+                                icon-name="utility:warning"
+                                alternative-text="Warning"
+                                title="Warning"
+                                size="small"
+                                variant="warning"
+                            ></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p>{duplicateRecordWarning}</p>
+                        </div>
+                    </div>
+                </template>
+                <div class="slds-grid slds-m-top_small">
+                    <div class="slds-col slds-size_1-of-2">
+                        <h3
+                            class="slack-demo-bundle-modal__org-heading slack-demo-bundle-modal__org-heading--salesforce"
+                        >
+                            Salesforce Org
+                        </h3>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <h3
+                            class="slack-demo-bundle-modal__org-heading slack-demo-bundle-modal__org-heading--slack"
+                        >
+                            Slack Org
+                        </h3>
+                    </div>
+                </div>
+                <template lwc:if={hasChannels}>
+                    <div class="slds-grid slack-demo-bundle-modal__channel-headers">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <p class="slds-text-title_caps">Object</p>
+                                </div>
+                                <div class="slds-col slds-size_2-of-3">
+                                    <p class="slds-text-title_caps">Record</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <p class="slds-text-title_caps">Record Channels</p>
+                        </div>
+                    </div>
+                    <template for:each={selectedChannels} for:item="channel">
+                        <div
+                            key={channel.key}
+                            class="slds-grid slds-grid_vertical-align-center slack-demo-bundle-modal__channel-row"
+                        >
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="slds-grid slds-grid_vertical-align-center">
+                                    <div class="slds-col slds-size_1-of-3 slds-p-right_small">
+                                        <lightning-combobox
+                                            name={channel.key}
+                                            label="Object"
+                                            variant="label-hidden"
+                                            value={channel.objectType}
+                                            options={objectTypeOptions}
+                                            placeholder="Select object"
+                                            data-channel-key={channel.key}
+                                            onchange={handleObjectTypeChange}
+                                        ></lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-3">
+                                        <template lwc:if={channel.objectType}>
+                                            <lightning-record-picker
+                                                label="Record"
+                                                variant="label-hidden"
+                                                placeholder="Search records"
+                                                object-api-name={channel.objectType}
+                                                value={channel.recordId}
+                                                data-channel-key={channel.key}
+                                                onchange={handleRecordChange}
+                                            ></lightning-record-picker>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <p class="slds-text-body_regular">
+                                    #{channel.name}
+                                    <template lwc:if={channel.external_id}>
+                                        <span class="slds-text-color_weak slds-m-left_x-small">
+                                            {channel.external_id}
+                                        </span>
+                                    </template>
+                                </p>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_small">
+                        No Salesforce channels found for this bundle.
+                    </p>
+                </template>
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning-button label="Close" onclick={handleClose}></lightning-button>
+                <template lwc:if={showDeploy}>
+                    <lightning-button
+                        class="slds-m-left_small"
+                        variant="brand"
+                        label="Deploy"
+                        onclick={handleDeploy}
+                        disabled={isDeployDisabled}
+                    ></lightning-button>
+                </template>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

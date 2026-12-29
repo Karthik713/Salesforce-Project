@@ -1,0 +1,76 @@
+<template>
+    <article class="slack-demo-bundle-card">
+        <div class="slack-demo-bundle-card__header">
+            <h3 class="slack-demo-bundle-card__title">
+                <a
+                    href={bundle.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={bundle.name}
+                >{bundle.name}</a>
+                <template lwc:if={isVerified}>
+                    <lightning-icon
+                        class="slack-demo-bundle-card__verified"
+                        icon-name="utility:success"
+                        size="x-small"
+                        alternative-text="Verified"
+                        title="Verified"
+                    ></lightning-icon>
+                </template>
+            </h3>
+            <div class="slack-demo-bundle-card__stats">
+                <span class="slack-demo-bundle-card__stat">
+                    <lightning-icon
+                        icon-name="utility:groups"
+                        size="xx-small"
+                        alternative-text="Subscriptions"
+                    ></lightning-icon>
+                    <span>{subscriptionCount}</span>
+                </span>
+                <span class="slack-demo-bundle-card__stat-separator" aria-hidden="true">·</span>
+                <span class="slack-demo-bundle-card__stat">
+                    <lightning-icon
+                        icon-name="utility:favorite"
+                        size="xx-small"
+                        alternative-text="Likes"
+                    ></lightning-icon>
+                    <span>{likeCount}</span>
+                </span>
+            </div>
+        </div>
+
+        <p class="slack-demo-bundle-card__summary" title={summary}>{summary}</p>
+
+        <div class="slack-demo-bundle-card__footer">
+            <template lwc:if={showDemoGuide}>
+                <a
+                    class="slack-demo-bundle-card__guide"
+                    href={runbookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Demo Guide
+                </a>
+            </template>
+            <template lwc:if={showConfigure}>
+                <button
+                    class="slack-demo-bundle-card__subscribe"
+                    type="button"
+                    onclick={handleConfigureClick}
+                >
+                    Configure
+                </button>
+            </template>
+            <template lwc:elseif={showSubscribe}>
+                <button
+                    class="slack-demo-bundle-card__subscribe"
+                    type="button"
+                    onclick={handleDeployClick}
+                    disabled={bundle.deployInFlight}
+                >
+                    Deploy
+                </button>
+            </template>
+        </div>
+    </article>
+</template>

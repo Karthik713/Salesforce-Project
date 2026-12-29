@@ -1,0 +1,13 @@
+<template>
+    <div class="page-slack-demos">
+        <c-slack-org-details org-details={orgDetails}></c-slack-org-details>
+        <div class="slds-notify slds-notify_alert slds-theme_info slds-m-bottom_medium" role="status">
+            <span class="slds-assistive-text">Info</span>
+            <p>
+                <strong>Demo Bundles</strong> are packaged Slack channels & conversations that you can add to your Slack org. You can create your own bundles by navigating to <strong>Demo Zone</strong>.<br />
+                <strong>Subscribed</strong> bundles are already added to your org, and <strong>Browse</strong> is where you find other bundles to subscribe to.
+            </p>
+        </div>
+        <c-slack-demo-bundles></c-slack-demo-bundles>
+    </div>
+</template>

@@ -1,0 +1,113 @@
+<template>
+    <div class={containerClass}>
+        <template lwc:if={showOrgDetails}>
+            <c-slack-org-details org-details={orgDetails}></c-slack-org-details>
+        </template>
+        <div class="slds-notify slds-notify_alert slds-theme_info slds-m-bottom_medium" role="status">
+            <span class="slds-assistive-text">Info</span>
+            <p>
+                This list only shows Agentforce agents created in <strong>this Salesforce org</strong>.
+                Agents in the Slack org that belong to other Salesforce orgs are not shown.
+            </p>
+        </div>
+        <div class={panelClass}>
+            <template lwc:if={showCardHeader}>
+                <header class="slds-card__header">
+                    <h2 class="slds-card__header-title">
+                        <span class="slds-text-heading_small">Agentforce Agents</span>
+                    </h2>
+                </header>
+            </template>
+            <div class={panelBodyClass}>
+            <template lwc:if={isLoading}>
+                <div class="slds-p-around_large slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading agents" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={hasError}>
+                <div class="slds-p-around_medium">
+                    <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                        Couldn't load agents: {errorMessage}
+                    </div>
+                </div>
+            </template>
+
+            <lightning-tabset
+                active-tab-value={activeAgentTab}
+                onactive={handleAgentTabActive}
+            >
+                <lightning-tab label={inReviewTabLabel} value="review">
+                    <template lwc:if={hasInReviewAgents}>
+                        <div class="slds-grid slds-wrap slack-agentforce-agents__grid">
+                            <template for:each={inReviewAgents} for:item="agent">
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-p-around_x-small"
+                                    key={agent.key}
+                                >
+                                    <article class="slack-agentforce-agents__card">
+                                        <div class="slack-agentforce-agents__card-header">
+                                            <div class="slack-agentforce-agents__title">
+                                                <h3 class="slack-agentforce-agents__name" title={agent.name}>{agent.name}</h3>
+                                                <span class="slack-agentforce-agents__status">{agent.statusLabel}</span>
+                                            </div>
+                                            <template lwc:if={agent.showActivate}>
+                                                <button
+                                                    class="slack-agentforce-agents__activate"
+                                                    type="button"
+                                                    data-name={agent.name}
+                                                    disabled={agent.isActivating}
+                                                    onclick={handleActivate}
+                                                >
+                                                    Activate
+                                                </button>
+                                            </template>
+                                        </div>
+                                        <template lwc:if={agent.hasSummary}>
+                                            <p class="slack-agentforce-agents__summary" title={agent.summary}>{agent.summary}</p>
+                                        </template>
+                                    </article>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:if={showEmptyInReview}>
+                        <p class="slds-text-body--small slds-text-color_weak slds-p-around_small">
+                            No agents in review.
+                        </p>
+                    </template>
+                </lightning-tab>
+                <lightning-tab label={activeAgentsTabLabel} value="active">
+                    <template lwc:if={hasActiveAgents}>
+                        <div class="slds-grid slds-wrap slack-agentforce-agents__grid">
+                            <template for:each={activeAgents} for:item="agent">
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-p-around_x-small"
+                                    key={agent.key}
+                                >
+                                    <article class="slack-agentforce-agents__card">
+                                        <div class="slack-agentforce-agents__card-header">
+                                            <div class="slack-agentforce-agents__title">
+                                                <h3 class="slack-agentforce-agents__name" title={agent.name}>{agent.name}</h3>
+                                                <span class="slack-agentforce-agents__status slack-agentforce-agents__status--active">{agent.statusLabel}</span>
+                                            </div>
+                                        </div>
+                                        <template lwc:if={agent.hasSummary}>
+                                            <p class="slack-agentforce-agents__summary" title={agent.summary}>{agent.summary}</p>
+                                        </template>
+                                    </article>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:if={showEmptyActive}>
+                        <p class="slds-text-body--small slds-text-color_weak slds-p-around_small">
+                            No active agents.
+                        </p>
+                    </template>
+                </lightning-tab>
+            </lightning-tabset>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,123 @@
+<template>  
+    <lightning-card 
+        title={titleLabel}
+    >
+        <div class="slack-demo-bundles__body">
+            <template lwc:if={isLoading}>
+                <div class="slds-p-around_large slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading demo bundles" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={hasError}>
+                <div class="slds-p-around_medium">
+                    <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                        Couldn't load demo bundles: {errorMessage}
+                    </div>
+                </div>
+            </template>
+
+            <lightning-tabset
+                active-tab-value={activeBundleTab}
+                onactive={handleBundleTabActive}
+            >
+                <lightning-tab label={activeBundlesTabLabel} value="enabled">
+                    <template lwc:if={hasSubscribedBundles}>
+                        <div class="slds-grid slds-wrap slack-demo-bundles__grid">
+                            <template for:each={activeBundles} for:item="bundle">
+                                <div
+                                    class="slds-col slds-size--1-of-3 slds-p-around_x-small slack-demo-bundles__grid-item"
+                                    key={bundle.key}
+                                >
+                                    <c-slack-demo-bundle-card
+                                        bundle={bundle}
+                                        ondeploy={handleDeployDemoBundle}
+                                        onconfigure={handleConfigureDemoBundle}
+                                    ></c-slack-demo-bundle-card>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <template lwc:if={subscribedBundlesLoaded}>
+                            <p class="slds-text-body--small slds-text-color_weak slds-p-around_small">
+                                No subscribed bundles yet.
+                            </p>
+                        </template>
+                    </template>
+                </lightning-tab>
+                <lightning-tab label={browseBundlesTabLabel} value="browse">
+                    <div class="slack-demo-bundles__toolbar">
+                        <label class="slack-demo-bundles__search">
+                            <lightning-icon
+                                icon-name="utility:search"
+                                size="x-small"
+                                alternative-text="Search"
+                            ></lightning-icon>
+                            <input
+                                class="slack-demo-bundles__search-input"
+                                type="search"
+                                placeholder="Search bundles..."
+                                value={searchTerm}
+                                oninput={handleSearch}
+                                aria-label="Search bundles"
+                            />
+                        </label>
+                        <div class="slack-demo-bundles__types" role="group" aria-label="Bundle types">
+                            <template for:each={typeOptions} for:item="option">
+                                <button
+                                    key={option.value}
+                                    class={option.buttonClass}
+                                    type="button"
+                                    data-type={option.value}
+                                    aria-pressed={option.checked}
+                                    onclick={handleTypeToggle}
+                                >
+                                    <template lwc:if={option.checked}>
+                                        <lightning-icon
+                                            icon-name="utility:check"
+                                            size="xx-small"
+                                            alternative-text="Selected"
+                                        ></lightning-icon>
+                                    </template>
+                                    {option.label}
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                        <div class="slds-grid slds-wrap slack-demo-bundles__grid">
+                            <template for:each={demoBundles} for:item="demoBundle">
+                                <div class="slds-col slds-size--1-of-3 slds-p-around_x-small slack-demo-bundles__grid-item" key={demoBundle.key}>
+                                    <c-slack-demo-bundle-card
+                                        bundle={demoBundle}
+                                        ondeploy={handleDeployDemoBundle}
+                                        onconfigure={handleConfigureDemoBundle}
+                                    ></c-slack-demo-bundle-card>
+                                </div>
+                            </template>
+                            <template lwc:if={showNoResults}>
+                                <div class="slds-col slds-size--1-of-1 slds-p-around_x-small">
+                                    <p class="slds-text-body--small slds-text-color_weak">
+                                        No demo bundles match "{searchTerm}".
+                                    </p>
+                                </div>
+                            </template>
+                        </div>
+                </lightning-tab>
+            </lightning-tabset>
+        </div>
+
+        <template lwc:if={isConfigureModalOpen}>
+            <c-slack-demo-bundle-modal
+                bundle-name={selectedBundleName}
+                bundle-key={selectedBundleKey}
+                object-type-options={objectTypeOptions}
+                channels={selectedSalesforceChannels}
+                is-deploying={isSelectedBundleDeploying}
+                is-active={isSelectedBundleActive}
+                onclose={handleCloseConfigureModal}
+                ondeploy={handleDeployConfiguredBundle}
+            ></c-slack-demo-bundle-modal>
+        </template>
+    </lightning-card>
+</template>

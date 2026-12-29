@@ -1,0 +1,45 @@
+:host {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    --slds-c-button-text-color: #4a154b;
+    --slds-g-color-on-surface-3: #4a154b;
+    --slds-c-button-brand-color-background: #ffffff;
+    --slds-c-button-brand-color-border: #4a154b;
+    --slds-c-button-brand-text-color: #4a154b;
+    --slds-c-button-brand-color-background-hover: #4a154b;
+    --slds-c-button-brand-color-border-hover: #4a154b;
+    --slds-c-button-brand-text-color-hover: #ffffff;
+    --slds-c-button-brand-color-background-active: #350d36;
+    --slds-c-button-brand-color-border-active: #350d36;
+    --slds-c-button-brand-text-color-active: #ffffff;
+}
+
+.disconnect-spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.slack-deploy-bundles__footer {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0 0 0.35rem 0.25rem;
+    font-size: 11px;
+    font-weight: 600;
+    color: #616061;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.slack-deploy-bundles__footer-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.slack-deploy-bundles__footer-brand {
+    color: #1d1c1d;
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: normal;
+}

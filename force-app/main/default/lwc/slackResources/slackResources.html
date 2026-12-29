@@ -1,0 +1,62 @@
+<template>
+    <template lwc:if={showRecommendedActions}>
+        <article class="slds-card slack-recommended-actions">
+            <header class="slack-recommended-actions__header">
+                <lightning-icon
+                    class="slack-recommended-actions__wand"
+                    icon-name="utility:magicwand"
+                    size="small"
+                    alternative-text=""
+                ></lightning-icon>
+                <h2 class="slack-recommended-actions__title">Recommended Actions</h2>
+            </header>
+            <div class="slds-card__body slds-card__body_inner">
+                <ul class="slack-resources__list">
+                    <template for:each={actions} for:item="action">
+                        <li key={action.key} class="slack-resources__item">
+                            <a
+                                class={action.tileClass}
+                                href={action.url}
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                <span class="slack-resources__tile-body">
+                                    <span class="slack-resources__tile-label">{action.label}</span>
+                                    <span class="slack-resources__tile-description">{action.description}</span>
+                                </span>
+                                <span class="slack-resources__tile-chevron" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <polyline points="9 18 15 12 9 6"/>
+                                    </svg>
+                                </span>
+                            </a>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </article>
+    </template>
+
+    <lightning-card title="Resources">
+        <ul class="slack-resources__list">
+            <template for:each={resources} for:item="resource">
+                <li key={resource.key} class="slack-resources__item">
+                    <a
+                        class="slack-resources__tile"
+                        href={resource.url}
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        <span class="slack-resources__tile-body">
+                            <span class="slack-resources__tile-label">{resource.label}</span>
+                            <span class="slack-resources__tile-description">{resource.description}</span>
+                        </span>
+                        <span class="slack-resources__tile-chevron" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </span>
+                    </a>
+                </li>
+            </template>
+        </ul>
+    </lightning-card>
+</template>

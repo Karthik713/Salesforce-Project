@@ -1,0 +1,202 @@
+:host {
+    display: block;
+    --slds-g-color-on-surface-3: #4a154b;
+}
+
+.slack-demo-bundles__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.75rem 0.25rem 0.5rem;
+}
+
+.slack-demo-bundles__search {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    height: 2.5rem;
+    padding: 0 0.9rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.65rem;
+    background: #ffffff;
+}
+
+.slack-demo-bundles__search lightning-icon {
+    --slds-c-icon-color-foreground-default: #8a8a8a;
+}
+
+.slack-demo-bundles__search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #181818;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.slack-demo-bundles__search-input::placeholder {
+    color: #8a8a8a;
+}
+
+.slack-demo-bundles__types {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.slack-demo-bundles__type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid #4a154b;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #4a154b;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.45rem 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.slack-demo-bundles__type--selected {
+    background: #4a154b;
+    color: #ffffff;
+}
+
+.slack-demo-bundles__type--selected lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.slack-demo-bundles__grid {
+    align-items: stretch;
+}
+
+.slack-demo-bundles__grid-item {
+    display: flex;
+}
+
+.slack-demo-bundles__grid-item c-slack-demo-bundle-card {
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+}
+
+.slack-demo-bundles__card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #d7d9dd;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    padding: 1rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition:
+        border-color 0.15s ease-in-out,
+        box-shadow 0.15s ease-in-out,
+        transform 0.15s ease-in-out;
+}
+
+.slack-demo-bundles__card:hover,
+.slack-demo-bundles__card:focus-within {
+    border-color: #4a154b;
+    box-shadow: 0 4px 12px rgba(74, 21, 75, 0.12);
+    transform: translateY(-2px);
+}
+
+.slack-demo-bundles__card .slds-card__header {
+    margin: 0 0 0.5rem;
+    padding: 0;
+}
+
+.slack-demo-bundles__card .slds-card__header a {
+    color: #4a154b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.slack-demo-bundles__card .slds-card__header a:hover,
+.slack-demo-bundles__card .slds-card__header a:focus {
+    text-decoration: underline;
+}
+
+.slack-demo-bundles__card .slds-card__body {
+    margin: 0;
+    padding: 0;
+    flex: 1 1 auto;
+}
+
+.slack-demo-bundles__footer {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    border: none;
+    margin-top: auto;
+}
+
+.slack-demo-bundles__tag {
+    margin: 0 0.25rem 0.25rem 0;
+    padding: 0.125rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    white-space: nowrap;
+}
+
+.slack-demo-bundles__tag--0 {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+}
+
+.slack-demo-bundles__tag--1 {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+}
+
+.slack-demo-bundles__tag--2 {
+    background-color: #f3e5f5;
+    color: #4a148c;
+}
+
+.slack-demo-bundles__tag--3 {
+    background-color: #fff3e0;
+    color: #e65100;
+}
+
+.slack-demo-bundles__tag--4 {
+    background-color: #fce4ec;
+    color: #880e4f;
+}
+
+.slack-demo-bundles__coming-soon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 16rem;
+    padding: 3rem 1.5rem;
+}
+
+.slack-demo-bundles__coming-soon-title {
+    margin: 0;
+    color: #4a154b;
+    font-size: 2.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slack-demo-bundles__card {
+        transition: none;
+    }
+    .slack-demo-bundles__card:hover,
+    .slack-demo-bundles__card:focus-within {
+        transform: none;
+    }
+}

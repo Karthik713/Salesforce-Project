@@ -1,0 +1,120 @@
+:host {
+    display: block;
+    --slds-g-color-on-surface-3: #4a154b;
+    --slds-c-card-heading-color: #4a154b;
+    --slds-c-tabs-item-text-color: #4a154b;
+    --slds-c-tabs-item-text-color-active: #4a154b;
+}
+
+.slack-agentforce-agents {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem 5% 1.5rem;
+    background-color: #f3f4f6;
+}
+
+.slack-agentforce-agents--embedded {
+    height: auto;
+    padding: 0;
+    background-color: transparent;
+}
+
+.slack-agentforce-agents .slds-card__header-title {
+    color: #4a154b;
+}
+
+.slack-agentforce-agents__grid {
+    align-items: stretch;
+}
+
+.slack-agentforce-agents__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid #e6e6e6;
+    border-radius: 0.85rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+}
+
+.slack-agentforce-agents__card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.slack-agentforce-agents__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    margin-right: auto;
+}
+
+.slack-agentforce-agents__name {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: #4a154b;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.slack-agentforce-agents__status {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: #f6f0f6;
+    color: #4a154b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.35rem 0.6rem;
+    white-space: nowrap;
+}
+
+.slack-agentforce-agents__status--active {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.slack-agentforce-agents__activate {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 0.45rem;
+    background: #4a154b;
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+}
+
+.slack-agentforce-agents__activate:hover,
+.slack-agentforce-agents__activate:focus {
+    background: #3d1040;
+}
+
+.slack-agentforce-agents__activate:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+.slack-agentforce-agents__summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+    margin: 0.65rem 0 0;
+    color: #5e5e5e;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
