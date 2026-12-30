@@ -70,6 +70,7 @@ public class AgentListController {
             if(conversationMap.containsKey(selectedAgentId)) {
                 // Show just the conversations for the given Agent ID
                 System.debug('Adding conversations for selected Agent');
+                System.debug('Changed');
                 // Reorder the list in case it has changed since it was last shown
 				conversationMap.get(selectedAgentId).sort(new AIAgentConversationComparator(this.order,this.isReverseOrder));
                 conversationlist.addAll(conversationMap.get(selectedAgentId));
